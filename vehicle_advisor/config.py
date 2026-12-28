@@ -25,8 +25,8 @@ class ModelRoutingConfig:
       budget limits.
     """
 
-    fast_model: str = os.getenv("FAST_MODEL", "gemini-2.5-flash")
-    reasoning_model: str = os.getenv("REASONING_MODEL", "gemini-2.5-pro")
+    fast_model: str = os.getenv("FAST_MODEL", "gemini-3.8-flash")
+    reasoning_model: str = os.getenv("REASONING_MODEL", "gemini-3.1-pro-preview")
 
     def model_for_role(self, role: str) -> str:
         """Selects the optimal Gemini model for a given agent role."""
@@ -41,7 +41,7 @@ class AppSettings:
 
     app_name: str = "vehicle_advisor"
     gcp_project_id: str = os.getenv("GOOGLE_CLOUD_PROJECT", "")
-    gcp_location: str = os.getenv("GOOGLE_CLOUD_LOCATION", "us-central1")
+    gcp_location: str = os.getenv("GOOGLE_CLOUD_LOCATION", "global")
     use_vertex_ai: bool = (
         os.getenv("GOOGLE_GENAI_USE_VERTEXAI", "TRUE").upper() == "TRUE"
     )
@@ -81,7 +81,7 @@ def get_settings() -> AppSettings:
     """Returns a fresh AppSettings instance evaluated from current environment."""
     return AppSettings(
         gcp_project_id=os.getenv("GOOGLE_CLOUD_PROJECT", ""),
-        gcp_location=os.getenv("GOOGLE_CLOUD_LOCATION", "us-central1"),
+        gcp_location=os.getenv("GOOGLE_CLOUD_LOCATION", "global"),
         use_vertex_ai=(
             os.getenv("GOOGLE_GENAI_USE_VERTEXAI", "TRUE").upper() == "TRUE"
         ),
@@ -114,7 +114,7 @@ def get_settings() -> AppSettings:
             os.getenv("GARAGE_CATALOG_PATH", str(DEFAULT_CATALOG_PATH))
         ),
         models=ModelRoutingConfig(
-            fast_model=os.getenv("FAST_MODEL", "gemini-2.5-flash"),
-            reasoning_model=os.getenv("REASONING_MODEL", "gemini-2.5-pro"),
+            fast_model=os.getenv("FAST_MODEL", "gemini-3.8-flash"),
+            reasoning_model=os.getenv("REASONING_MODEL", "gemini-3.1-pro-preview"),
         ),
     )
