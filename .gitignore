@@ -1,0 +1,37 @@
+# Python & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local secrets & environment overrides (never commit real project IDs or keys)
+.env
+.env.local
+*.key
+*.pem
+credentials.json
+
+# Local SQLite / temporary memory files
+*.db
+*.sqlite
+*.sqlite3
+/tmp/
+
+# Terraform state & variable overrides
+terraform/.terraform/
+terraform/.terraform.lock.hcl
+terraform/*.tfstate
+terraform/*.tfstate.*
+terraform/terraform.tfvars
+terraform/*.auto.tfvars
+terraform/tfplan
+
+# OS & editor files
+.DS_Store
+.vscode/
+.idea/

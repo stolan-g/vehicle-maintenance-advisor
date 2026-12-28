@@ -1,0 +1,195 @@
+{
+  "vehicles": {
+    "veh_family_suv": {
+      "vehicle_id": "veh_family_suv",
+      "display_name": "2021 Apex TrailRunner SUV",
+      "powertrain": "gasoline_awd",
+      "baseline_odometer_miles": 48200,
+      "maintenance_schedule": [
+        {
+          "service_code": "oil_and_filter_change",
+          "service_name": "Full Synthetic Engine Oil and Filter Change",
+          "interval_miles": 7500,
+          "last_completed_miles": 42000,
+          "priority": "routine",
+          "estimated_cost_usd": 85.0,
+          "notes": "Recommended every 7,500 miles or 6 months."
+        },
+        {
+          "service_code": "brake_fluid_flush",
+          "service_name": "Hydraulic Brake Fluid Flush",
+          "interval_miles": 50000,
+          "last_completed_miles": 0,
+          "priority": "safety_preventive",
+          "estimated_cost_usd": 160.0,
+          "notes": "Prevents moisture buildup and brake fade."
+        },
+        {
+          "service_code": "air_filters_combo",
+          "service_name": "Engine and Cabin Air Filter Replacement",
+          "interval_miles": 25000,
+          "last_completed_miles": 24000,
+          "priority": "routine",
+          "estimated_cost_usd": 95.0,
+          "notes": "Maintains fuel economy and HVAC airflow."
+        },
+        {
+          "service_code": "tire_rotation_alignment",
+          "service_name": "AWD Tire Rotation and Four-Wheel Alignment",
+          "interval_miles": 15000,
+          "last_completed_miles": 34000,
+          "priority": "preventive",
+          "estimated_cost_usd": 140.0,
+          "notes": "Prevents uneven AWD tire wear."
+        }
+      ],
+      "recalls": [
+        {
+          "recall_id": "REC-2026-BRK-014",
+          "title": "Hydraulic Brake Booster Hose Clamp Separation",
+          "severity": "critical",
+          "component": "Service Brakes, Hydraulic",
+          "remedy": "Dealer inspects and replaces vacuum hose clamp assembly at zero owner cost.",
+          "estimated_owner_cost_usd": 0.0,
+          "estimated_labor_hours": 1.5,
+          "status": "open",
+          "do_not_defer": true
+        },
+        {
+          "recall_id": "REC-2025-INF-088",
+          "title": "Rearview Camera Display Freeze Software Update",
+          "severity": "moderate",
+          "component": "Back Over Prevention",
+          "remedy": "Dealer flashes infotainment firmware v4.2 at zero owner cost.",
+          "estimated_owner_cost_usd": 0.0,
+          "estimated_labor_hours": 0.5,
+          "status": "open",
+          "do_not_defer": false
+        }
+      ]
+    },
+    "veh_commuter_sedan": {
+      "vehicle_id": "veh_commuter_sedan",
+      "display_name": "2019 CivicLine Compact Sedan",
+      "powertrain": "gasoline_fwd",
+      "baseline_odometer_miles": 74600,
+      "maintenance_schedule": [
+        {
+          "service_code": "transmission_fluid_service",
+          "service_name": "CVT Transmission Fluid Drain and Fill",
+          "interval_miles": 75000,
+          "last_completed_miles": 30000,
+          "priority": "preventive",
+          "estimated_cost_usd": 260.0,
+          "notes": "Critical for long-term CVT durability."
+        },
+        {
+          "service_code": "spark_plug_replacement",
+          "service_name": "Iridium Spark Plug Replacement",
+          "interval_miles": 75000,
+          "last_completed_miles": 0,
+          "priority": "routine",
+          "estimated_cost_usd": 310.0,
+          "notes": "Restores ignition efficiency and cold-start reliability."
+        },
+        {
+          "service_code": "coolant_drain_fill",
+          "service_name": "Engine Coolant Drain and Refill",
+          "interval_miles": 60000,
+          "last_completed_miles": 0,
+          "priority": "preventive",
+          "estimated_cost_usd": 180.0,
+          "notes": "Overdue beyond 60,000 mile interval; prevents corrosion."
+        }
+      ],
+      "recalls": [
+        {
+          "recall_id": "REC-2026-FUEL-009",
+          "title": "Low-Pressure Fuel Pump Impeller Deformation",
+          "severity": "high",
+          "component": "Fuel System, Gasoline",
+          "remedy": "Dealer replaces fuel pump module at zero owner cost.",
+          "estimated_owner_cost_usd": 0.0,
+          "estimated_labor_hours": 2.0,
+          "status": "open",
+          "do_not_defer": true
+        }
+      ]
+    },
+    "veh_weekend_ev": {
+      "vehicle_id": "veh_weekend_ev",
+      "display_name": "2023 VoltCraft Crossover EV",
+      "powertrain": "battery_electric",
+      "baseline_odometer_miles": 29400,
+      "maintenance_schedule": [
+        {
+          "service_code": "battery_coolant_inspection",
+          "service_name": "High-Voltage Battery Thermal Coolant Loop Inspection",
+          "interval_miles": 30000,
+          "last_completed_miles": 0,
+          "priority": "safety_preventive",
+          "estimated_cost_usd": 120.0,
+          "notes": "Verifies thermal management pump pressure and coolant dielectric strength."
+        },
+        {
+          "service_code": "cabin_hepa_filter",
+          "service_name": "Cabin HEPA Filter Replacement",
+          "interval_miles": 30000,
+          "last_completed_miles": 0,
+          "priority": "routine",
+          "estimated_cost_usd": 85.0,
+          "notes": "Keeps cabin air filtration performing properly."
+        },
+        {
+          "service_code": "ev_tire_rotation",
+          "service_name": "EV High-Load Tire Rotation",
+          "interval_miles": 7500,
+          "last_completed_miles": 22500,
+          "priority": "preventive",
+          "estimated_cost_usd": 60.0,
+          "notes": "EV torque accelerates rear tread wear."
+        }
+      ],
+      "recalls": []
+    }
+  },
+  "fair_price_benchmarks": {
+    "brake_fluid_flush": {"low_usd": 130.0, "high_usd": 195.0, "label": "Hydraulic Brake Fluid Flush"},
+    "oil_and_filter_change": {"low_usd": 65.0, "high_usd": 110.0, "label": "Full Synthetic Oil and Filter Change"},
+    "air_filters_combo": {"low_usd": 70.0, "high_usd": 125.0, "label": "Engine and Cabin Air Filter Replacement"},
+    "tire_rotation_alignment": {"low_usd": 110.0, "high_usd": 175.0, "label": "Tire Rotation and Four-Wheel Alignment"},
+    "transmission_fluid_service": {"low_usd": 210.0, "high_usd": 310.0, "label": "CVT Transmission Fluid Drain and Fill"},
+    "spark_plug_replacement": {"low_usd": 240.0, "high_usd": 370.0, "label": "Iridium Spark Plug Replacement"},
+    "coolant_drain_fill": {"low_usd": 140.0, "high_usd": 220.0, "label": "Engine Coolant Drain and Refill"},
+    "battery_coolant_inspection": {"low_usd": 95.0, "high_usd": 150.0, "label": "EV Battery Coolant Loop Inspection"},
+    "brake_pads_and_rotors_front": {"low_usd": 380.0, "high_usd": 560.0, "label": "Front Brake Pads and Rotors Replacement"},
+    "cabin_hepa_filter": {"low_usd": 65.0, "high_usd": 110.0, "label": "Cabin HEPA Filter Replacement"},
+    "ev_tire_rotation": {"low_usd": 45.0, "high_usd": 80.0, "label": "EV High-Load Tire Rotation"}
+  },
+  "service_shops": {
+    "shop_oakwood_auto": {
+      "shop_id": "shop_oakwood_auto",
+      "shop_name": "Oakwood Certified Auto Care",
+      "recall_certified": true,
+      "ev_certified": false,
+      "available_windows": ["morning", "afternoon"],
+      "city": "Maplewood (Synthetic)"
+    },
+    "shop_valley_ev_service": {
+      "shop_id": "shop_valley_ev_service",
+      "shop_name": "Valley EV and Hybrid Specialists",
+      "recall_certified": true,
+      "ev_certified": true,
+      "available_windows": ["morning", "afternoon"],
+      "city": "Cedarbrook (Synthetic)"
+    },
+    "shop_metro_express": {
+      "shop_id": "shop_metro_express",
+      "shop_name": "Metro Express Tire and Brake",
+      "recall_certified": false,
+      "ev_certified": false,
+      "available_windows": ["morning", "afternoon"],
+      "city": "Riverbend (Synthetic)"
+    }
+  }
+}
