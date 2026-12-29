@@ -71,7 +71,7 @@ flowchart LR
 | | Distributed tracing | OpenTelemetry `TracerProvider` with `CloudTraceSpanExporter` in `vehicle_advisor/telemetry.py` and `otel_to_cloud=True` in `server.py` |
 | | PII redaction | `ModelArmorSanitizer` delegates all PII redaction (VIN, plate, phone, email, address) and prompt-injection screening to Google Cloud Model Armor (`vehicle_advisor/security.py`, `terraform/model_armor.tf`) |
 | **5. Infrastructure and CI/CD** | Automated eval suite | ADK golden datasets (`eval/vehicle_advisor.evalset.json`, `eval/hitl_booking.evalset.json`, `eval/eval_config.json`, `eval/hitl_eval_config.json`), pytest suite (`tests/`), and GitHub Actions CI (`.github/workflows/ci.yml`) |
-| | Infrastructure as code | Terraform (`terraform/main.tf`, `model_armor.tf`, `iam.tf`, `variables.tf`, `outputs.tf`), `Dockerfile`, `Makefile`, and `adk deploy cloud_run` |
+| | Infrastructure as code | Terraform (`terraform/main.tf`, `model_armor.tf`, `iam.tf`, `variables.tf`, `outputs.tf`), `Dockerfile`, and Cloud Build |
 | | Secret management | `SecretManagerProvider` (`google-cloud-secret-manager`) in `vehicle_advisor/security.py` and Terraform Cloud Run `secret_key_ref` mounts in `terraform/main.tf` |
 
 ## Run locally
@@ -104,7 +104,12 @@ adk web . --port 8000
    ```
 2. **Build and push the container image**:
    ```bash
-   make build-image PROJECT_ID=<your-gcp-project-id> REGION=us-central1
+   gcloud builds submit \
+     --project=<your-gcp-project-id> \
+     --region=us-central1 \
+     --default-buckets-behavior=regional-user-owned-bucket \
+     --tag=us-central1-docker.pkg.dev/<your-gcp-project-id>/vehicle-advisor/vehicle-maintenance-advisor:latest \
+     .
    ```
 3. **Create Model Armor, DLP templates, Firestore, Secret Manager secrets, IAM roles, and Cloud Run**:
    ```bash
@@ -112,7 +117,10 @@ adk web . --port 8000
    ```
 4. **Open the Cloud Run ADK Web UI over an authenticated proxy**:
    ```bash
-   make proxy PROJECT_ID=<your-gcp-project-id> REGION=us-central1
+   gcloud run services proxy vehicle-maintenance-advisor \
+     --project=<your-gcp-project-id> \
+     --region=us-central1 \
+     --port=8080
    # Visit http://localhost:8080 in your browser
    ```
 
