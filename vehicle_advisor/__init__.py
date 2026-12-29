@@ -1,4 +1,4 @@
-"""ADK package entrypoint lazily exporting ``agent``, ``app``, and ``root_agent``."""
+"""Package entrypoint that loads agent, app, and root_agent on demand for ADK."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ __all__ = ["agent", "app", "root_agent"]
 
 
 def __getattr__(name: str) -> Any:
-    """Lazily resolves ``agent``, ``app``, and ``root_agent`` for ADK discovery."""
+    """Load agent.py only when ADK asks for agent, app, or root_agent."""
     if name in {"agent", "app", "root_agent"}:
         agent_module = importlib.import_module("vehicle_advisor.agent")
         if name == "agent":

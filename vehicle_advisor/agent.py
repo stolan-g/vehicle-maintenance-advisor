@@ -1,19 +1,17 @@
 """Multi-agent setup and ADK App wiring.
 
-Layout:
-- ``vehicle_advisor_coordinator`` (Gemini Flash): Routes user requests to the
-  right specialist agent.
-- ``diagnostics_lookup_agent`` (Gemini Flash): Read-only lookups for safety
-  recalls, service mileage, repair quotes, and saved memories.
-- ``repair_planning_pipeline`` (ADK ``SequentialAgent``):
-  1. ``repair_prioritization_planner`` (Gemini Pro): Ranks repairs and fits
-     them to a budget using the ``PrioritizedRepairPlan`` schema.
-  2. ``safety_policy_critic`` (Gemini Flash): Self-check guardrail verifying
-     recall order, budget math, and PII hygiene.
-- ``appointment_booking_agent`` (Gemini Flash): Schedules shop visits behind a
-  human confirmation gate.
-- ``app`` (ADK ``App``): Attaches guardrail and audit plugins, sliding-window
-  history compaction, and resumable HITL state.
+Agents:
+- vehicle_advisor_coordinator (Gemini Flash): Sends each request to the right
+  specialist agent.
+- diagnostics_lookup_agent (Gemini Flash): Runs read-only checks for recalls,
+  service schedules, repair quotes, and saved household notes.
+- repair_planning_pipeline (SequentialAgent):
+  1. repair_prioritization_planner (Gemini Pro): Ranks repairs within the user's
+     budget using the PrioritizedRepairPlan schema.
+  2. safety_policy_critic (Gemini Flash): Checks recall priority, budget math,
+     and privacy rules before replying.
+- appointment_booking_agent (Gemini Flash): Books shop visits after checking
+  shop rules and asking for human approval.
 """
 
 from __future__ import annotations
@@ -44,7 +42,7 @@ from vehicle_advisor.tools import (
 
 
 def build_agent_app() -> tuple[App, LlmAgent]:
-    """Constructs the multi-agent hierarchy and top-level ADK App."""
+    """Build the multi-agent team and wrap it in the ADK App."""
     configure_structured_logging()
     configure_tracing()
     settings = get_settings()

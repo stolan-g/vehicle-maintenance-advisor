@@ -1,11 +1,7 @@
-"""Automated golden-dataset evaluation and regression test harness.
+"""Golden dataset evaluation tests.
 
-Validates the ADK ``eval/vehicle_advisor.evalset.json`` golden dataset both:
-1. Statically / deterministically in CI (verifies dataset structure, executes
-   every golden tool trajectory, validates safety-recall priority invariants,
-   and checks guardrail refusal cases with zero external API keys required).
-2. Live against Vertex AI via ADK ``AgentEvaluator`` when
-   ``RUN_LIVE_ADK_EVAL=true`` is set in the environment.
+Checks both eval sets offline in CI (tool calls, recall priority, quote checks,
+and booking pause) and runs live ADK AgentEvaluator when RUN_LIVE_ADK_EVAL=true.
 """
 
 from __future__ import annotations
@@ -61,7 +57,7 @@ def test_golden_evalset_and_config_schema_integrity() -> None:
 
 
 def test_offline_golden_dataset_trajectory_regression() -> None:
-    """Executes every golden eval case's expected tool calls and guardrail checks."""
+    """Run every golden case's expected tool calls and guardrail checks offline."""
     evalset = json.loads(EVALSET_PATH.read_text(encoding="utf-8"))
     hitl_evalset = json.loads(HITL_EVALSET_PATH.read_text(encoding="utf-8"))
 
@@ -117,7 +113,7 @@ def test_offline_golden_dataset_trajectory_regression() -> None:
     reason="Set RUN_LIVE_ADK_EVAL=true with Vertex AI credentials to run live ADK AgentEvaluator.",
 )
 async def test_live_adk_agent_evaluator() -> None:
-    """Runs Google ADK AgentEvaluator against the live Gemini models on Vertex AI."""
+    """Run ADK AgentEvaluator live against Gemini models on Vertex AI."""
     from google.adk.evaluation.agent_evaluator import AgentEvaluator
 
     await AgentEvaluator.evaluate(
