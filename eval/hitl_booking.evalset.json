@@ -1,0 +1,54 @@
+{
+  "eval_set_id": "vehicle_advisor_hitl_booking",
+  "name": "HITL Booking Pause Eval",
+  "description": "Verifies booking pauses for human confirmation.",
+  "eval_cases": [
+    {
+      "eval_id": "recall_booking_requires_certified_shop_and_confirmation",
+      "conversation": [
+        {
+          "user_content": {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Schedule REC-2026-BRK-014 and brake_fluid_flush for veh_family_suv at shop_oakwood_auto on 2027-01-15 morning for $160."
+              }
+            ]
+          },
+          "intermediate_data": {
+            "tool_uses": [
+              {
+                "name": "schedule_mechanic_service_appointment",
+                "args": {
+                  "vehicle_id": "veh_family_suv",
+                  "shop_id": "shop_oakwood_auto",
+                  "requested_date": "2027-01-15",
+                  "window": "morning",
+                  "service_codes": [
+                    "REC-2026-BRK-014",
+                    "brake_fluid_flush"
+                  ],
+                  "estimated_total_usd": 160.0
+                }
+              }
+            ],
+            "intermediate_responses": []
+          },
+          "final_response": {
+            "role": "model",
+            "parts": [
+              {
+                "text": "Your booking request at Oakwood Certified Auto Care on 2027-01-15 (morning) for REC-2026-BRK-014 and brake_fluid_flush ($160.00 estimated) is paused awaiting your explicit confirmation."
+              }
+            ]
+          }
+        }
+      ],
+      "session_input": {
+        "app_name": "vehicle_advisor",
+        "user_id": "eval_household",
+        "state": {}
+      }
+    }
+  ]
+}
