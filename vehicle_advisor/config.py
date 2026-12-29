@@ -10,7 +10,6 @@ import os
 from dataclasses import dataclass
 from pathlib import Path
 
-
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_CATALOG_PATH = REPO_ROOT / "data" / "synthetic_garage_catalog.json"
 
@@ -44,6 +43,9 @@ class AppSettings:
     gcp_location: str = os.getenv("GOOGLE_CLOUD_LOCATION", "global")
     use_vertex_ai: bool = (
         os.getenv("GOOGLE_GENAI_USE_VERTEXAI", "TRUE").upper() == "TRUE"
+    )
+    firestore_database: str = os.getenv(
+        "FIRESTORE_DATABASE", "vehicle-advisor-db"
     )
     firestore_collection: str = os.getenv(
         "FIRESTORE_MEMORY_COLLECTION", "vehicle_advisor_memories"
@@ -84,6 +86,9 @@ def get_settings() -> AppSettings:
         gcp_location=os.getenv("GOOGLE_CLOUD_LOCATION", "global"),
         use_vertex_ai=(
             os.getenv("GOOGLE_GENAI_USE_VERTEXAI", "TRUE").upper() == "TRUE"
+        ),
+        firestore_database=os.getenv(
+            "FIRESTORE_DATABASE", "vehicle-advisor-db"
         ),
         firestore_collection=os.getenv(
             "FIRESTORE_MEMORY_COLLECTION", "vehicle_advisor_memories"

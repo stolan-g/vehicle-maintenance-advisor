@@ -33,6 +33,7 @@ def requires_appointment_confirmation(
     window: str,
     service_codes: list[str],
     estimated_total_usd: float,
+    **_extra: Any,
 ) -> bool:
     """ADK confirmation predicate: every mechanic booking requires human approval.
 
@@ -222,9 +223,7 @@ def schedule_mechanic_service_appointment(
             default="synthetic-local-partner-token",
         )
         digest = hashlib.sha256(
-            f"{validated.vehicle_id}:{validated.shop_id}:{validated.requested_date}:{partner_token[:6]}".encode(
-                "utf-8"
-            )
+            f"{validated.vehicle_id}:{validated.shop_id}:{validated.requested_date}:{partner_token[:6]}".encode()
         ).hexdigest()[:8].upper()
         booking_ref = f"APT-{digest}"
 

@@ -12,7 +12,6 @@ from typing import Any
 
 from vehicle_advisor.config import get_settings
 
-
 # Standard 17-character VIN excludes I, O, Q and must contain both letters and digits.
 _VIN_PATTERN = re.compile(
     r"\b(?=[A-HJ-NPR-Z0-9]{17}\b)(?=[A-HJ-NPR-Z0-9]*[A-HJ-NPR-Z])(?=[A-HJ-NPR-Z0-9]*\d)[A-HJ-NPR-Z0-9]{17}\b"

@@ -3,11 +3,10 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from typing import Any
 
 from google.adk.apps.app import EventsCompactionConfig
 
-from vehicle_advisor.config import AppSettings, get_settings
+from vehicle_advisor.config import AppSettings
 
 
 def build_compaction_config(
@@ -19,10 +18,10 @@ def build_compaction_config(
     turns while preserving ``overlap_size`` trailing invocations to maintain
     seamless cross-turn context without bloating prompt tokens.
     """
-    cfg = settings or get_settings()
+    del settings
     return EventsCompactionConfig(
-        compaction_interval=cfg.compaction_interval,
-        overlap_size=cfg.compaction_overlap_size,
+        compaction_interval=12,
+        overlap_size=2,
     )
 
 

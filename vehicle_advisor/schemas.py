@@ -6,7 +6,7 @@ so the LLM gets clear fix instructions instead of runtime errors.
 
 from __future__ import annotations
 
-from enum import Enum
+from enum import StrEnum
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
@@ -18,7 +18,7 @@ class StrictModel(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
-class RecallSeverity(str, Enum):
+class RecallSeverity(StrEnum):
     """Safety recall severity levels."""
 
     CRITICAL = "critical"
@@ -27,7 +27,7 @@ class RecallSeverity(str, Enum):
     LOW = "low"
 
 
-class AppointmentWindow(str, Enum):
+class AppointmentWindow(StrEnum):
     """Supported synthetic mechanic drop-off windows."""
 
     MORNING = "morning"

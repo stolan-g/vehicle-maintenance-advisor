@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import json
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any, Literal
 
@@ -30,12 +30,14 @@ class PersistentVehicleMemoryStore:
         self,
         *,
         project_id: str | None = None,
+        database_name: str | None = None,
         collection_name: str | None = None,
         local_path: str | Path | None = None,
         firestore_client: Any | None = None,
     ) -> None:
         settings = get_settings()
         self.project_id = project_id if project_id is not None else settings.gcp_project_id
+        self.database_name = database_name or settings.firestore_database
         self.collection_name = collection_name or settings.firestore_collection
         self.local_path = Path(local_path or settings.local_memory_path)
         self._firestore = firestore_client
@@ -47,7 +49,7 @@ class PersistentVehicleMemoryStore:
             try:
                 from google.cloud import firestore
 
-                self._firestore = firestore.Client(project=self.project_id)
+                self._firestore = firestore.Client(project=self.project_id, database=self.database_name)
                 self._backend = "firestore"
             except Exception as exc:
                 logger.warning(
@@ -97,7 +99,7 @@ class PersistentVehicleMemoryStore:
                 vehicle_id=vehicle_id,
                 category=category,
                 summary=scrubbed_summary,
-                created_at_utc=datetime.now(timezone.utc).isoformat(),
+                created_at_utc=datetime.now(UTC).isoformat(),
             )
             payload = record.model_dump()
 
