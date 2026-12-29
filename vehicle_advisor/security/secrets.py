@@ -11,7 +11,7 @@ import os
 from typing import Any
 
 from vehicle_advisor.config import get_settings
-from vehicle_advisor.observability.logging import get_logger
+from vehicle_advisor.telemetry import get_logger
 
 logger = get_logger(__name__)
 

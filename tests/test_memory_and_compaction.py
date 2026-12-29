@@ -1,4 +1,4 @@
-"""Tests for persistent storage, history compaction, and async memory consolidation."""
+"""Tests for Firestore/local memory, ADK compaction config, and async background saves."""
 
 from __future__ import annotations
 
@@ -6,12 +6,11 @@ from pathlib import Path
 
 import pytest
 
-from vehicle_advisor.memory.async_consolidator import AsyncMemoryConsolidator
-from vehicle_advisor.memory.compaction import (
-    SlidingWindowHistoryCompactor,
+from vehicle_advisor.memory import (
+    AsyncMemoryConsolidator,
+    PersistentVehicleMemoryStore,
     build_compaction_config,
 )
-from vehicle_advisor.memory.store import PersistentVehicleMemoryStore
 
 
 def test_persistent_memory_store_redacts_pii_before_saving(tmp_path: Path) -> None:
@@ -36,23 +35,6 @@ def test_persistent_memory_store_redacts_pii_before_saving(tmp_path: Path) -> No
     loaded = store.list_memories(user_id="household_1", vehicle_id="veh_family_suv")
     assert len(loaded) == 1
     assert loaded[0].memory_id == saved.memory_id
-
-
-def test_sliding_window_history_compaction() -> None:
-    compactor = SlidingWindowHistoryCompactor(
-        max_retained_turns=3,
-        overlap_turns=1,
-        max_token_budget=100,
-    )
-    turns = [
-        {"role": "user", "text": f"Turn {i}: Checking maintenance details for veh_family_suv."}
-        for i in range(1, 7)
-    ]
-    result = compactor.compact(turns)
-    assert result.compacted is True
-    assert result.dropped_turn_count == 4
-    assert result.retained_turns[0]["role"] == "system_summary"
-    assert len(result.retained_turns) == 3  # 1 summary + 2 recent turns
 
 
 def test_adk_events_compaction_config_factory() -> None:

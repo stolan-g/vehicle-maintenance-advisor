@@ -8,7 +8,7 @@ from types import SimpleNamespace
 import pytest
 from pydantic import ValidationError
 
-from vehicle_advisor.memory.store import (
+from vehicle_advisor.memory import (
     PersistentVehicleMemoryStore,
     set_memory_store_for_tests,
 )

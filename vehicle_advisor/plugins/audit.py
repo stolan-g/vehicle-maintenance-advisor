@@ -24,10 +24,10 @@ from google.adk.tools.tool_context import ToolContext
 from google.genai import types
 from opentelemetry import trace
 
-from vehicle_advisor.memory.async_consolidator import get_async_consolidator
-from vehicle_advisor.observability.logging import get_logger
+from vehicle_advisor.memory import get_async_consolidator
 from vehicle_advisor.observability.pii_redactor import get_pii_redactor
 from vehicle_advisor.schemas import ToolErrorResponse
+from vehicle_advisor.telemetry import get_logger
 
 logger = get_logger(__name__)
 

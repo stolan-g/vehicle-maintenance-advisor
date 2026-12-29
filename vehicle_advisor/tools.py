@@ -17,8 +17,7 @@ from google.adk.tools import FunctionTool, ToolContext
 from pydantic import ValidationError
 
 from vehicle_advisor.config import get_settings
-from vehicle_advisor.memory.store import get_memory_store
-from vehicle_advisor.observability.tracing import trace_span
+from vehicle_advisor.memory import get_memory_store
 from vehicle_advisor.schemas import (
     AppointmentWindow,
     BookingAppointmentInput,
@@ -37,6 +36,7 @@ from vehicle_advisor.schemas import (
     ToolErrorResponse,
 )
 from vehicle_advisor.security.secrets import get_secret_provider
+from vehicle_advisor.telemetry import trace_span
 
 
 @lru_cache(maxsize=4)

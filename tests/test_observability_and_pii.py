@@ -8,8 +8,8 @@ import pytest
 from opentelemetry.sdk.trace.export.in_memory_span_exporter import InMemorySpanExporter
 
 from vehicle_advisor.observability.pii_redactor import PiiRedactor
-from vehicle_advisor.observability.tracing import configure_tracing, trace_span
 from vehicle_advisor.plugins.audit import IntentOutcomeAuditPlugin
+from vehicle_advisor.telemetry import configure_tracing, trace_span
 
 
 def test_pii_redactor_scrubs_vin_plate_phone_email_and_address() -> None:

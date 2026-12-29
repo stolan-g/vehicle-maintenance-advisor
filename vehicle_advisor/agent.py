@@ -22,9 +22,7 @@ from google.adk.agents import LlmAgent, SequentialAgent
 from google.adk.apps import App, ResumabilityConfig
 
 from vehicle_advisor.config import get_settings
-from vehicle_advisor.memory.compaction import build_compaction_config
-from vehicle_advisor.observability.logging import configure_structured_logging
-from vehicle_advisor.observability.tracing import configure_tracing
+from vehicle_advisor.memory import build_compaction_config
 from vehicle_advisor.plugins.audit import IntentOutcomeAuditPlugin
 from vehicle_advisor.plugins.guardrails import SecurityPolicyGuardrailPlugin
 from vehicle_advisor.prompts import (
@@ -35,6 +33,7 @@ from vehicle_advisor.prompts import (
     SAFETY_CRITIC_INSTRUCTION,
 )
 from vehicle_advisor.schemas import PrioritizedRepairPlan
+from vehicle_advisor.telemetry import configure_structured_logging, configure_tracing
 from vehicle_advisor.tools import (
     booking_function_tool,
     check_open_safety_recalls,

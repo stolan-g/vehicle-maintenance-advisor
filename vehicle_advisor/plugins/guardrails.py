@@ -22,9 +22,9 @@ from google.adk.tools.tool_context import ToolContext
 from google.genai import types
 
 from vehicle_advisor.config import get_settings
-from vehicle_advisor.observability.logging import get_logger
 from vehicle_advisor.observability.pii_redactor import get_pii_redactor
 from vehicle_advisor.schemas import ToolErrorResponse
+from vehicle_advisor.telemetry import get_logger
 
 logger = get_logger(__name__)
 

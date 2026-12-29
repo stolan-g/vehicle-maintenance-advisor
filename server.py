@@ -1,4 +1,4 @@
-"""Cloud Run FastAPI server serving the ADK Web UI, API, and Cloud Trace telemetry."""
+"""FastAPI server that runs the ADK Web UI and API on Cloud Run."""
 
 from __future__ import annotations
 
@@ -10,8 +10,11 @@ from fastapi import FastAPI
 from google.adk.cli.fast_api import get_fast_api_app
 
 from vehicle_advisor.config import get_settings
-from vehicle_advisor.observability.logging import configure_structured_logging, get_logger
-from vehicle_advisor.observability.tracing import configure_tracing
+from vehicle_advisor.telemetry import (
+    configure_structured_logging,
+    configure_tracing,
+    get_logger,
+)
 
 configure_structured_logging()
 configure_tracing()
@@ -32,7 +35,7 @@ app: FastAPI = get_fast_api_app(
 
 @app.get("/healthz", tags=["ops"])
 async def healthz() -> dict[str, str]:
-    """Liveness endpoint for Cloud Run health checks."""
+    """Simple health check endpoint for Cloud Run."""
     return {
         "status": "ok",
         "service": "vehicle-maintenance-advisor",
