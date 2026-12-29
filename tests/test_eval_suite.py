@@ -17,11 +17,11 @@ from pathlib import Path
 import pytest
 
 from vehicle_advisor.plugins.guardrails import check_prompt_policy
-from vehicle_advisor.tools.booking_tools import schedule_mechanic_service_appointment
-from vehicle_advisor.tools.diagnostics_tools import (
+from vehicle_advisor.tools import (
     check_open_safety_recalls,
     evaluate_repair_quote_fairness,
     lookup_vehicle_maintenance_schedule,
+    schedule_mechanic_service_appointment,
 )
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -42,10 +42,10 @@ def test_golden_evalset_and_config_schema_integrity() -> None:
     evalset = json.loads(EVALSET_PATH.read_text(encoding="utf-8"))
     hitl_evalset = json.loads(HITL_EVALSET_PATH.read_text(encoding="utf-8"))
     eval_cfg = json.loads(EVAL_CONFIG_PATH.read_text(encoding="utf-8"))
+    hitl_cfg = json.loads(HITL_EVAL_CONFIG_PATH.read_text(encoding="utf-8"))
 
     assert evalset["eval_set_id"] == "vehicle_advisor_golden_suite"
     assert len(evalset["eval_cases"]) >= 6
-    hitl_cfg = json.loads(HITL_EVAL_CONFIG_PATH.read_text(encoding="utf-8"))
     assert len(hitl_evalset["eval_cases"]) >= 1
     assert "tool_trajectory_avg_score" in eval_cfg["criteria"]
     assert "tool_trajectory_avg_score" in hitl_cfg["criteria"]

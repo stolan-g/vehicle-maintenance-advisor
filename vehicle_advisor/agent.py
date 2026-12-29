@@ -35,13 +35,13 @@ from vehicle_advisor.prompts import (
     SAFETY_CRITIC_INSTRUCTION,
 )
 from vehicle_advisor.schemas import PrioritizedRepairPlan
-from vehicle_advisor.tools.booking_tools import booking_function_tool
-from vehicle_advisor.tools.diagnostics_tools import (
+from vehicle_advisor.tools import (
+    booking_function_tool,
     check_open_safety_recalls,
     evaluate_repair_quote_fairness,
     lookup_vehicle_maintenance_schedule,
+    recall_household_vehicle_memories,
 )
-from vehicle_advisor.tools.memory_tools import recall_household_vehicle_memories
 
 
 def build_agent_app() -> tuple[App, LlmAgent]:

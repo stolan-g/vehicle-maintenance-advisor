@@ -1,7 +1,7 @@
-"""Strict Pydantic v2 schemas for tool inputs, tool outputs, and agent plans.
+"""Strict Pydantic schemas for tool inputs, tool outputs, and repair plans.
 
-Every model rejects unknown keys (``extra="forbid"``) and checks numeric ranges
-so the LLM gets clear fix instructions instead of runtime errors.
+Every model blocks unknown fields (extra="forbid") and checks number ranges so
+bad tool calls return clear fix steps instead of crashing.
 """
 
 from __future__ import annotations
@@ -13,13 +13,13 @@ from pydantic import BaseModel, ConfigDict, Field
 
 
 class StrictModel(BaseModel):
-    """Base schema rejecting unknown keys to tightly constrain LLM payloads."""
+    """Base model that rejects extra fields."""
 
     model_config = ConfigDict(extra="forbid")
 
 
 class RecallSeverity(StrEnum):
-    """Safety recall severity levels."""
+    """Safety recall urgency levels."""
 
     CRITICAL = "critical"
     HIGH = "high"
@@ -28,54 +28,35 @@ class RecallSeverity(StrEnum):
 
 
 class AppointmentWindow(StrEnum):
-    """Supported synthetic mechanic drop-off windows."""
+    """Available drop-off times at a repair shop."""
 
     MORNING = "morning"
     AFTERNOON = "afternoon"
 
 
 class ToolErrorResponse(StrictModel):
-    """Guided error payload returned to the LLM with actionable recovery steps."""
+    """Error reply that tells the agent how to fix a bad tool call."""
 
     status: Literal["error"] = "error"
-    error_code: str = Field(
-        ..., description="Machine-readable error identifier for logging and recovery."
-    )
-    message: str = Field(
-        ..., description="Human-readable explanation of why the tool call failed."
-    )
+    error_code: str = Field(..., description="Short error code for logs and recovery.")
+    message: str = Field(..., description="Plain explanation of what went wrong.")
     recovery_instructions: str = Field(
-        ...,
-        description=(
-            "Explicit next step telling the agent how to fix the call or what "
-            "clarification to ask the user."
-        ),
+        ..., description="Next step the agent should take to fix the call."
     )
     valid_options: list[str] = Field(
-        default_factory=list,
-        description="Optional list of accepted IDs or values the agent can pick from.",
+        default_factory=list, description="Valid IDs or choices the agent can use."
     )
 
 
 class MaintenanceLookupInput(StrictModel):
-    """Input schema for checking due and upcoming maintenance intervals."""
+    """Input for checking a car's maintenance schedule."""
 
-    vehicle_id: str = Field(
-        ...,
-        min_length=3,
-        max_length=64,
-        description="Synthetic household vehicle ID (for example: veh_family_suv).",
-    )
-    current_odometer_miles: int = Field(
-        ...,
-        ge=0,
-        le=500000,
-        description="Current vehicle odometer reading in miles (0 to 500,000).",
-    )
+    vehicle_id: str = Field(..., min_length=3, max_length=64)
+    current_odometer_miles: int = Field(..., ge=0, le=500000)
 
 
 class MaintenanceItemStatus(StrictModel):
-    """Single maintenance task evaluated against current mileage."""
+    """One service item and how soon it is due."""
 
     service_code: str
     service_name: str
@@ -87,7 +68,7 @@ class MaintenanceItemStatus(StrictModel):
 
 
 class MaintenanceScheduleResponse(StrictModel):
-    """Structured output returned by lookup_vehicle_maintenance_schedule."""
+    """Output for lookup_vehicle_maintenance_schedule."""
 
     status: Literal["ok"] = "ok"
     vehicle_id: str
@@ -101,18 +82,13 @@ class MaintenanceScheduleResponse(StrictModel):
 
 
 class RecallCheckInput(StrictModel):
-    """Input schema for checking open safety recalls on a vehicle."""
+    """Input for checking open safety recalls."""
 
-    vehicle_id: str = Field(
-        ...,
-        min_length=3,
-        max_length=64,
-        description="Synthetic household vehicle ID to check for open recalls.",
-    )
+    vehicle_id: str = Field(..., min_length=3, max_length=64)
 
 
 class RecallRecord(StrictModel):
-    """Single open synthetic safety recall bulletin."""
+    """Details for one open safety recall."""
 
     recall_id: str
     title: str
@@ -126,7 +102,7 @@ class RecallRecord(StrictModel):
 
 
 class RecallCheckResponse(StrictModel):
-    """Structured output returned by check_open_safety_recalls."""
+    """Output for check_open_safety_recalls."""
 
     status: Literal["ok"] = "ok"
     vehicle_id: str
@@ -137,24 +113,14 @@ class RecallCheckResponse(StrictModel):
 
 
 class QuoteEvaluationInput(StrictModel):
-    """Input schema for evaluating whether a repair shop quote is fairly priced."""
+    """Input for checking if a shop repair quote is fair."""
 
-    service_code: str = Field(
-        ...,
-        min_length=3,
-        max_length=64,
-        description="Standard maintenance service code (for example: brake_fluid_flush).",
-    )
-    quoted_price_usd: float = Field(
-        ...,
-        gt=0.0,
-        le=25000.0,
-        description="Dollar amount quoted by the repair shop in USD.",
-    )
+    service_code: str = Field(..., min_length=3, max_length=64)
+    quoted_price_usd: float = Field(..., gt=0.0, le=25000.0)
 
 
 class QuoteEvaluationResponse(StrictModel):
-    """Structured output returned by evaluate_repair_quote_fairness."""
+    """Output for evaluate_repair_quote_fairness."""
 
     status: Literal["ok"] = "ok"
     service_code: str
@@ -168,22 +134,14 @@ class QuoteEvaluationResponse(StrictModel):
 
 
 class MemoryRecallInput(StrictModel):
-    """Input schema for retrieving durable household vehicle preferences."""
+    """Input for loading saved household notes."""
 
-    user_id: str = Field(
-        default="default_household",
-        min_length=1,
-        max_length=64,
-        description="Household identifier used to scope persisted memories.",
-    )
-    vehicle_id: str | None = Field(
-        default=None,
-        description="Optional synthetic vehicle ID filter.",
-    )
+    user_id: str = Field(default="default_household", min_length=1, max_length=64)
+    vehicle_id: str | None = None
 
 
 class MemoryRecord(StrictModel):
-    """Single PII-redacted long-term memory entry stored in Firestore/local store."""
+    """One saved note stored in Firestore or the local test file."""
 
     memory_id: str
     user_id: str
@@ -194,7 +152,7 @@ class MemoryRecord(StrictModel):
 
 
 class MemoryRecallResponse(StrictModel):
-    """Structured output returned by recall_household_vehicle_memories."""
+    """Output for recall_household_vehicle_memories."""
 
     status: Literal["ok"] = "ok"
     user_id: str
@@ -204,33 +162,18 @@ class MemoryRecallResponse(StrictModel):
 
 
 class BookingAppointmentInput(StrictModel):
-    """Input schema for scheduling a mechanic service appointment (HITL-gated)."""
+    """Input for booking a mechanic visit."""
 
     vehicle_id: str = Field(..., min_length=3, max_length=64)
     shop_id: str = Field(..., min_length=3, max_length=64)
-    requested_date: str = Field(
-        ...,
-        pattern=r"^\d{4}-\d{2}-\d{2}$",
-        description="Appointment date in strict YYYY-MM-DD format.",
-    )
-    window: AppointmentWindow = Field(
-        ..., description="Preferred drop-off window: morning or afternoon."
-    )
-    service_codes: list[str] = Field(
-        ...,
-        min_length=1,
-        description="List of recall IDs or maintenance service codes to schedule.",
-    )
-    estimated_total_usd: float = Field(
-        ...,
-        ge=0.0,
-        le=25000.0,
-        description="Estimated out-of-pocket total in USD requiring user approval.",
-    )
+    requested_date: str = Field(..., pattern=r"^\d{4}-\d{2}-\d{2}$")
+    window: AppointmentWindow
+    service_codes: list[str] = Field(..., min_length=1)
+    estimated_total_usd: float = Field(..., ge=0.0, le=25000.0)
 
 
 class BookingAppointmentResponse(StrictModel):
-    """Structured output returned by schedule_mechanic_service_appointment."""
+    """Output for schedule_mechanic_service_appointment."""
 
     status: Literal["confirmed", "pending_confirmation", "cancelled_by_user"]
     booking_reference: str | None = None
@@ -245,31 +188,34 @@ class BookingAppointmentResponse(StrictModel):
 
 
 class PrioritizedActionItem(StrictModel):
-    """Single ranked maintenance or recall action in the Pro planner's output."""
+    """One ranked repair or recall step in the repair plan."""
 
     rank: int = Field(..., ge=1)
-    item_id: str = Field(..., description="Recall ID or maintenance service code.")
+    item_id: str = Field(..., description="Recall ID or service code.")
     title: str
-    category: Literal["critical_recall", "high_recall", "moderate_recall", "overdue_maintenance", "preventive_maintenance", "routine_maintenance"]
+    category: Literal[
+        "critical_recall",
+        "high_recall",
+        "moderate_recall",
+        "overdue_maintenance",
+        "preventive_maintenance",
+        "routine_maintenance",
+    ]
     recommended_timing: Literal["immediate", "within_30_days", "defer_safely"]
     estimated_cost_usd: float = Field(..., ge=0.0)
     rationale: str
 
 
 class PrioritizedRepairPlan(StrictModel):
-    """Strict structured plan produced by the Gemini Pro prioritization planner."""
+    """Structured repair plan returned by the Gemini Pro planner."""
 
     vehicle_id: str
     household_budget_usd: float | None = None
     critical_safety_alert: bool = Field(
-        ...,
-        description="True whenever an open critical or high severity recall exists.",
+        ..., description="True when there is an open critical or high recall."
     )
     recommended_now_total_usd: float = Field(..., ge=0.0)
     budget_status: Literal["within_budget", "exceeds_budget", "no_budget_provided"]
     actions: list[PrioritizedActionItem] = Field(..., min_length=1)
-    quote_verdict_summary: str = Field(
-        default="No repair quote was submitted for benchmarking.",
-        description="Summary of any evaluated mechanic quote fairness findings.",
-    )
+    quote_verdict_summary: str = "No repair quote was checked."
     next_step_recommendation: str

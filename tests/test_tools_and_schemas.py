@@ -1,4 +1,4 @@
-"""Tests for schema-validated domain tools, guided errors, and HITL booking hooks."""
+"""Tests for tools, strict schemas, error recovery, and booking approval."""
 
 from __future__ import annotations
 
@@ -13,14 +13,12 @@ from vehicle_advisor.memory.store import (
     set_memory_store_for_tests,
 )
 from vehicle_advisor.schemas import MaintenanceLookupInput, PrioritizedRepairPlan
-from vehicle_advisor.tools.booking_tools import (
-    requires_appointment_confirmation,
-    schedule_mechanic_service_appointment,
-)
-from vehicle_advisor.tools.diagnostics_tools import (
+from vehicle_advisor.tools import (
     check_open_safety_recalls,
     evaluate_repair_quote_fairness,
     lookup_vehicle_maintenance_schedule,
+    requires_appointment_confirmation,
+    schedule_mechanic_service_appointment,
 )
 
 
@@ -142,7 +140,7 @@ def test_booking_hitl_pause_reject_and_approve() -> None:
         def request_confirmation(self, *, hint: str, payload: dict[str, object]) -> None:
             requested.append({"hint": hint, "payload": payload})
 
-    # 1. No confirmation yet -> pauses and requests human confirmation
+    # 1. No approval yet: pauses and asks the user to confirm.
     pending = schedule_mechanic_service_appointment(
         vehicle_id="veh_family_suv",
         shop_id="shop_oakwood_auto",
@@ -155,7 +153,7 @@ def test_booking_hitl_pause_reject_and_approve() -> None:
     assert pending["status"] == "pending_confirmation"
     assert len(requested) == 1
 
-    # 2. User rejects confirmation -> cleanly cancelled
+    # 2. User says no: cancels cleanly.
     rejected = schedule_mechanic_service_appointment(
         vehicle_id="veh_family_suv",
         shop_id="shop_oakwood_auto",
@@ -167,7 +165,7 @@ def test_booking_hitl_pause_reject_and_approve() -> None:
     )
     assert rejected["status"] == "cancelled_by_user"
 
-    # 3. User approves confirmation -> confirmed and persisted
+    # 3. User approves: confirms booking and saves to memory.
     confirmed = schedule_mechanic_service_appointment(
         vehicle_id="veh_family_suv",
         shop_id="shop_oakwood_auto",
