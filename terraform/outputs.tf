@@ -13,6 +13,11 @@ output "artifact_registry_repository" {
   value       = "${var.region}-docker.pkg.dev/${var.project_id}/${google_artifact_registry_repository.agent_repo.repository_id}"
 }
 
+output "model_armor_template_name" {
+  description = "Full resource name of the Cloud Model Armor template."
+  value       = "projects/${var.project_id}/locations/${var.region}/templates/${google_model_armor_template.advisor_guardrail.template_id}"
+}
+
 output "secret_manager_secret_ids" {
   description = "Provisioned Secret Manager secret IDs."
   value = [

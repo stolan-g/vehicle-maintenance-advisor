@@ -14,8 +14,10 @@ terraform {
 }
 
 provider "google" {
-  project = var.project_id
-  region  = var.region
+  project               = var.project_id
+  region                = var.region
+  billing_project       = var.project_id
+  user_project_override = true
 }
 
 locals {
@@ -23,11 +25,13 @@ locals {
     "aiplatform.googleapis.com",
     "artifactregistry.googleapis.com",
     "cloudbuild.googleapis.com",
+    "cloudresourcemanager.googleapis.com",
     "cloudtrace.googleapis.com",
     "dlp.googleapis.com",
     "firestore.googleapis.com",
     "iam.googleapis.com",
     "logging.googleapis.com",
+    "modelarmor.googleapis.com",
     "run.googleapis.com",
     "secretmanager.googleapis.com",
   ])
@@ -153,7 +157,7 @@ resource "google_cloud_run_v2_service" "vehicle_advisor" {
       }
       env {
         name  = "GOOGLE_CLOUD_LOCATION"
-        value = "global"
+        value = var.vertex_location
       }
       env {
         name  = "FAST_MODEL"
@@ -168,8 +172,12 @@ resource "google_cloud_run_v2_service" "vehicle_advisor" {
         value = var.firestore_database_id
       }
       env {
-        name  = "FIRESTORE_DATABASE"
-        value = "vehicle-advisor-db"
+        name  = "MODEL_ARMOR_LOCATION"
+        value = var.region
+      }
+      env {
+        name  = "MODEL_ARMOR_TEMPLATE"
+        value = "projects/${var.project_id}/locations/${var.region}/templates/${google_model_armor_template.advisor_guardrail.template_id}"
       }
       env {
         name  = "ENABLE_CLOUD_DLP"
@@ -219,6 +227,7 @@ resource "google_cloud_run_v2_service" "vehicle_advisor" {
   depends_on = [
     google_project_service.required_apis,
     google_project_iam_member.runtime_roles,
+    google_model_armor_template.advisor_guardrail,
     google_secret_manager_secret_iam_member.booking_token_access,
     google_secret_manager_secret_iam_member.audit_salt_access,
     google_secret_manager_secret_version.booking_partner_token_v1,

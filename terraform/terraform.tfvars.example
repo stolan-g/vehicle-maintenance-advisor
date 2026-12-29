@@ -1,11 +1,14 @@
 # Copy to terraform.tfvars locally (ignored by git) and fill in your GCP project ID.
 project_id                = "your-gcp-project-id"
 region                    = "us-central1"
+vertex_location           = "global"
 service_name              = "vehicle-maintenance-advisor"
 artifact_repo_name        = "vehicle-advisor"
 container_image           = "us-central1-docker.pkg.dev/your-gcp-project-id/vehicle-advisor/vehicle-maintenance-advisor:latest"
 fast_model                = "gemini-3.8-flash"
 reasoning_model           = "gemini-3.1-pro-preview"
+firestore_database_id     = "vehicle-advisor-db"
 create_firestore_database = true
+model_armor_template_id   = "vehicle-advisor-armor"
 enable_cloud_dlp          = true
 enable_cloud_trace        = true
