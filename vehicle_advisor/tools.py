@@ -35,7 +35,7 @@ from vehicle_advisor.schemas import (
     RecallSeverity,
     ToolErrorResponse,
 )
-from vehicle_advisor.security.secrets import get_secret_provider
+from vehicle_advisor.security import get_secret_provider
 from vehicle_advisor.telemetry import trace_span
 
 

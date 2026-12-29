@@ -11,7 +11,7 @@ RUN groupadd --system appuser && useradd --system --gid appuser --create-home ap
 
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt && \
-    python3 -c "import greenlet, sqlalchemy.ext.asyncio, aiosqlite, google.adk, structlog, opentelemetry.exporter.otlp.proto.http"
+    python3 -c "import greenlet, sqlalchemy.ext.asyncio, aiosqlite, google.adk, google.cloud.modelarmor_v1, structlog, opentelemetry.exporter.otlp.proto.http"
 
 COPY data ./data
 COPY vehicle_advisor ./vehicle_advisor

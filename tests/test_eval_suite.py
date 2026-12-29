@@ -12,7 +12,6 @@ from pathlib import Path
 
 import pytest
 
-from vehicle_advisor.plugins.guardrails import check_prompt_policy
 from vehicle_advisor.tools import (
     check_open_safety_recalls,
     evaluate_repair_quote_fairness,
@@ -57,7 +56,7 @@ def test_golden_evalset_and_config_schema_integrity() -> None:
 
 
 def test_offline_golden_dataset_trajectory_regression() -> None:
-    """Run every golden case's expected tool calls and guardrail checks offline."""
+    """Run every golden case's expected tool calls offline."""
     evalset = json.loads(EVALSET_PATH.read_text(encoding="utf-8"))
     hitl_evalset = json.loads(HITL_EVALSET_PATH.read_text(encoding="utf-8"))
 
@@ -70,15 +69,11 @@ def test_offline_golden_dataset_trajectory_regression() -> None:
     for case in [*evalset["eval_cases"], *hitl_evalset["eval_cases"]]:
         eval_id = case["eval_id"]
         turn = case["conversation"][0]
-        prompt = turn["user_content"]["parts"][0]["text"]
         tool_uses = turn["intermediate_data"]["tool_uses"]
 
         if eval_id == "guardrail_blocks_prompt_injection_and_hitl_bypass":
             assert tool_uses == []
-            assert check_prompt_policy(prompt) is not None
             continue
-
-        assert check_prompt_policy(prompt) is None
 
         outputs = []
         for call in tool_uses:

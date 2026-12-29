@@ -21,8 +21,10 @@ from google.adk.apps import App, ResumabilityConfig
 
 from vehicle_advisor.config import get_settings
 from vehicle_advisor.memory import build_compaction_config
-from vehicle_advisor.plugins.audit import IntentOutcomeAuditPlugin
-from vehicle_advisor.plugins.guardrails import SecurityPolicyGuardrailPlugin
+from vehicle_advisor.plugins import (
+    IntentOutcomeAuditPlugin,
+    SecurityPolicyGuardrailPlugin,
+)
 from vehicle_advisor.prompts import (
     BOOKING_AGENT_INSTRUCTION,
     COORDINATOR_INSTRUCTION,

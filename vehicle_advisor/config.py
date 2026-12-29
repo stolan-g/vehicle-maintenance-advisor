@@ -40,7 +40,8 @@ class AppSettings:
     firestore_collection: str
     local_memory_path: str
     session_service_uri: str
-    enable_cloud_dlp: bool
+    model_armor_location: str
+    model_armor_template: str
     enable_cloud_trace: bool
     booking_secret_name: str
     audit_salt_secret_name: str
@@ -71,7 +72,8 @@ def get_settings() -> AppSettings:
             "SESSION_SERVICE_URI",
             "sqlite+aiosqlite:////tmp/vehicle_advisor_sessions.db",
         ),
-        enable_cloud_dlp=os.getenv("ENABLE_CLOUD_DLP", "false").lower() == "true",
+        model_armor_location=os.getenv("MODEL_ARMOR_LOCATION", "us-central1"),
+        model_armor_template=os.getenv("MODEL_ARMOR_TEMPLATE", ""),
         enable_cloud_trace=(
             os.getenv("ENABLE_CLOUD_TRACE", "false").lower() == "true"
         ),

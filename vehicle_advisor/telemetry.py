@@ -19,7 +19,7 @@ from opentelemetry.sdk.trace import TracerProvider
 from opentelemetry.sdk.trace.export import BatchSpanProcessor, SpanExporter
 
 from vehicle_advisor.config import get_settings
-from vehicle_advisor.observability.pii_redactor import get_pii_redactor
+from vehicle_advisor.security import get_sanitizer
 
 _LOGGING_READY = False
 _TRACER_READY = False
@@ -51,8 +51,8 @@ def _add_trace_ids(_logger: Any, _method_name: str, event_dict: dict[str, Any]) 
 
 
 def _scrub_log_fields(_logger: Any, _method_name: str, event_dict: dict[str, Any]) -> dict[str, Any]:
-    redactor = get_pii_redactor()
-    return {key: redactor.redact_value(val) for key, val in event_dict.items()}
+    sanitizer = get_sanitizer()
+    return {key: sanitizer.redact_value(val) for key, val in event_dict.items()}
 
 
 def configure_structured_logging(level: int = logging.INFO) -> None:
@@ -131,11 +131,11 @@ def trace_span(
 ) -> Iterator[trace.Span]:
     """Create a child trace span and scrub any sensitive attributes first."""
     tracer = get_tracer()
-    redactor = get_pii_redactor()
+    sanitizer = get_sanitizer()
     with tracer.start_as_current_span(span_name) as span:
         if attributes:
             for key, raw_val in attributes.items():
-                clean_val = redactor.redact_value(raw_val)
+                clean_val = sanitizer.redact_value(raw_val)
                 if isinstance(clean_val, (str, bool, int, float)):
                     span.set_attribute(key, clean_val)
                 else:

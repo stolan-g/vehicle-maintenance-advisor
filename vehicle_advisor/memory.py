@@ -19,8 +19,8 @@ from typing import Any, Literal
 from google.adk.apps.app import EventsCompactionConfig
 
 from vehicle_advisor.config import AppSettings, get_settings
-from vehicle_advisor.observability.pii_redactor import get_pii_redactor
 from vehicle_advisor.schemas import MemoryRecord
+from vehicle_advisor.security import get_sanitizer
 from vehicle_advisor.telemetry import get_logger, trace_span
 
 logger = get_logger(__name__)
@@ -111,7 +111,7 @@ class PersistentVehicleMemoryStore:
             "memory.save_memory",
             {"backend": self._backend, "category": category, "vehicle_id": vehicle_id or "all"},
         ):
-            clean_summary, redacted_types = get_pii_redactor().redact_text(summary.strip())
+            clean_summary, redacted_types = get_sanitizer().redact_text(summary.strip())
             record = MemoryRecord(
                 memory_id=f"mem_{uuid.uuid4().hex[:10]}",
                 user_id=user_id,
@@ -196,7 +196,7 @@ class AsyncMemoryConsolidator:
 
     def extract_durable_facts(self, text: str) -> list[tuple[str, str | None, str]]:
         """Pull mileage, budget, and preferred shop facts from scrubbed text."""
-        clean_text, _ = get_pii_redactor().redact_text(text)
+        clean_text, _ = get_sanitizer().redact_text(text)
         veh_match = _VEHICLE_ID_RE.search(clean_text)
         vehicle_id = veh_match.group(1).lower() if veh_match else None
         facts: list[tuple[str, str | None, str]] = []

@@ -31,7 +31,7 @@ jobs:
       - name: Run unit tests and offline golden dataset regression suite
         env:
           GOOGLE_GENAI_USE_VERTEXAI: "FALSE"
-          ENABLE_CLOUD_DLP: "false"
+          MODEL_ARMOR_TEMPLATE: ""
           ENABLE_CLOUD_TRACE: "false"
         run: pytest -v
 

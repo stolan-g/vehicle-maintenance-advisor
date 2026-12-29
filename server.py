@@ -51,6 +51,6 @@ if __name__ == "__main__":
         port=port,
         session_service_uri=settings.session_service_uri,
         trace_to_cloud=settings.enable_cloud_trace,
-        enable_cloud_dlp=settings.enable_cloud_dlp,
+        model_armor_enabled=bool(settings.model_armor_template),
     )
     uvicorn.run(app, host="0.0.0.0", port=port)
